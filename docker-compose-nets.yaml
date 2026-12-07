@@ -6,16 +6,16 @@ networks:
 
 services:
 
-  server_vpn:
+  server-vpn:
     build:
-      context: ./images/server_vpn
+      context: ./images/server-vpn
       args:
         WD: .
-        IMAGE_NAME: server_vpn
+        IMAGE_NAME: server-vpn
         IMAGE_TAG: latest
-    image: localhost/server_vpn:latest
+    image: localhost/server-vpn:latest
     # dont change container name
-    container_name: server_vpn
+    container_name: server-vpn
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -45,7 +45,7 @@ services:
       - OVPN_COMPAT_NET6=${OVPN_COMPAT_NET6:-}
       - SWAN_SERVER_NET6=${SWAN_SERVER_NET6:-}
       - PUBLIC_DNS_NAME=${PUBLIC_DNS_NAME:-}
-    hostname: server_vpn
+    hostname: server-vpn
     dns:
       - 127.0.0.1
       - ::1

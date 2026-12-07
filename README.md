@@ -141,7 +141,7 @@ The exception is `NET_IP_SERVER_VPN`: it is used only in the Compose file for `m
 
 | Variable | Example | Description |
 |---|---|---|
-| `SERVER_VPN_VERSION` | `1` | Tag of the `server_vpn` image used by Compose. The image with this tag is located on the local host or pulled from Docker Hub. |
+| `SERVER_VPN_VERSION` | `1` | Tag of the `server-vpn` image used by Compose. The image with this tag is located on the local host or pulled from Docker Hub. |
 | `NET_IP_SERVER_VPN` | `172.172.172.4` | IP address of the VPN server on the macvlan network. Used only in the Compose file for `macvlan` mode. |
 | `VPN_DNS_ZONE` | `vpn` | Name of the internal DNS zone where connected clients are registered. The web interface is available at `http://vpn` and `http://vpn.vpn`. |
 | `PUBLIC_DNS4` | `8.8.8.8` | IPv4 DNS server to which queries that cannot be resolved in the local zone are forwarded. If this variable is empty, such queries are not forwarded and return `NXDOMAIN`. |

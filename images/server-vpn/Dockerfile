@@ -1,17 +1,17 @@
-# alpine    - pip libknot - openvpn
-# 3.23      - 3.5.10      - 6.20
+# alpine    - openvpn
+# 3.23      - 2.6.20
+# 3.25      - 2.7.10
 
 ARG \
-    ALPINE_VER=3.23
+    ALPINE_VER=latest
 
-FROM alpine:${ALPINE_VER:-latest}
+FROM alpine:$ALPINE_VER
 
 ARG \
     WD=none \
     IMAGE_NAME=none \
     IMAGE_TAG=none \
-    LIBKNOT_PIP_VER=3.5.10
-
+    ALPINE_VER=latest
 
 RUN \
     apk --no-cache add  \
@@ -27,10 +27,10 @@ RUN \
         nginx \
         strongswan \
         python3 \
-        py3-pip &&\
-    pip install pydantic jinjanator pip-nftables "libknot==${LIBKNOT_PIP_VER}" flask --break-system-packages &&\
+        py3-pip && \
+    KNOT_VER=$(knotd --version | awk '{print $4}') &&\
+    pip install pydantic jinjanator pip-nftables "libknot==${KNOT_VER}" flask --break-system-packages &&\
     apk del py3-pip
-
 
 COPY ${WD}/entrypoint.sh ${WD}/firewall.nft /
 
@@ -65,4 +65,5 @@ ENTRYPOINT ["/entrypoint.sh"]
 
 LABEL \
     IMAGE_NAME=${IMAGE_NAME} \
-    IMAGE_TAG=${IMAGE_TAG}
+    IMAGE_TAG=${IMAGE_TAG} \
+    ALPINE_VER=${ALPINE_VER}
