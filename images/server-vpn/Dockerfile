@@ -8,7 +8,7 @@ ARG \
 FROM alpine:$ALPINE_VER
 
 ARG \
-    WD=none \
+    WD=. \
     IMAGE_NAME=none \
     IMAGE_TAG=none \
     ALPINE_VER=latest

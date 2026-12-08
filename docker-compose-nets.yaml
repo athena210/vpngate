@@ -10,7 +10,6 @@ services:
     build:
       context: ./images/server-vpn
       args:
-        WD: .
         IMAGE_NAME: server-vpn
         IMAGE_TAG: latest
     image: localhost/server-vpn:latest
