@@ -150,8 +150,8 @@ username,profile
 
 | Переменная | Пример | Описание |
 |---|---|---|
-| `PUBLIC_STRONG_PORT` | `1194` | TCP-порт, на котором принимает подключения OpenVPN-сервер `strong`. |
-| `PUBLIC_COMPAT_PORT` | `1195` | TCP-порт, на котором принимает подключения OpenVPN-сервер `compat`. |
+| `PUBLIC_STRONG_PORT_TCP` или `PUBLIC_STRONG_PORT_UDP` | `1194` | TCP-порт, на котором принимает подключения OpenVPN-сервер `strong`. |
+| `PUBLIC_COMPAT_PORT_TCP` или `PUBLIC_COMPAT_PORT_UDP` | `1195` | TCP-порт, на котором принимает подключения OpenVPN-сервер `compat`. |
 | `OVPN_STRONG_NET4` | `192.168.10.0/24` | Диапазон IPv4-адресов из которого клиенты OpenVPN `strong` получат адрес. Если переменная пустая, сервер `strong` не запускается. |
 | `OVPN_COMPAT_NET4` | `192.168.11.0/24` | Диапазон IPv4-адресов из которого клиенты OpenVPN `compat` получат адрес. Если переменная пустая, сервер `strong` не запускается. |
 | `OVPN_STRONG_NET6` | `fd7a:c506:d79a:1::/64` | Диапазон IPv6-адресов из которого клиенты OpenVPN `strong` получат адрес. Если переменная пустая, IPv6 в этом туннеле не используется. |

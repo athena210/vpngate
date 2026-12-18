@@ -151,8 +151,8 @@ The exception is `NET_IP_SERVER_VPN`: it is used only in the Compose file for `m
 
 | Variable | Example | Description |
 |---|---|---|
-| `PUBLIC_STRONG_PORT` | `1194` | TCP port on which the OpenVPN `strong` server listens for incoming connections. |
-| `PUBLIC_COMPAT_PORT` | `1195` | TCP port on which the OpenVPN `compat` server listens for incoming connections. |
+| `PUBLIC_STRONG_PORT_TCP` or `PUBLIC_STRONG_PORT_UDP` | `1194` | TCP port on which the OpenVPN `strong` server listens for incoming connections. |
+| `PUBLIC_COMPAT_PORT_TCP` or `PUBLIC_COMPAT_PORT_UDP` | `1195` | TCP port on which the OpenVPN `compat` server listens for incoming connections. |
 | `OVPN_STRONG_NET4` | `192.168.10.0/24` | IPv4 address range from which OpenVPN `strong` clients receive their addresses. If this variable is empty, the `strong` server will not start. |
 | `OVPN_COMPAT_NET4` | `192.168.11.0/24` | IPv4 address range from which OpenVPN `compat` clients receive their addresses. If this variable is empty, the `strong` server will not start. |
 | `OVPN_STRONG_NET6` | `fd7a:c506:d79a:1::/64` | IPv6 address range from which OpenVPN `strong` clients receive their addresses. If this variable is empty, IPv6 is not used in this tunnel. |

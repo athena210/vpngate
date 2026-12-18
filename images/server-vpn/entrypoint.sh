@@ -91,11 +91,18 @@ fi
 
 
 # ovpn strong. Cannot work without ipv4
-if [ -n "$OVPN_STRONG_NET4" ] && [ -n "$PUBLIC_STRONG_PORT" ] ; then
+if [ -n "$OVPN_STRONG_NET4" ] && { [ -n "$PUBLIC_STRONG_PORT_TCP" ] || [ -n "$PUBLIC_STRONG_PORT_UDP" ]; } ; then
     echo "Ovpn strong is configured"
 
-    echo "Adding ovpn strong port to firewall"
-    nft add element inet my_firewall public_ports_tcp { "$PUBLIC_STRONG_PORT" }
+    if [ -n "$PUBLIC_STRONG_PORT_TCP" ] ; then
+        echo "Adding TCP ovpn strong port to firewall"
+        nft add element inet my_firewall public_ports_tcp { "$PUBLIC_STRONG_PORT_TCP" }
+    fi
+
+    if [ -n "$PUBLIC_STRONG_PORT_UDP" ] ; then
+        echo "Adding UDP ovpn strong port to firewall"
+        nft add element inet my_firewall public_ports_udp { "$PUBLIC_STRONG_PORT_UDP" }
+    fi
 
     echo "Adding ovpn strong net4 to firewall"
     nft add element inet my_firewall allowed_nets4 { "$OVPN_STRONG_NET4" }
@@ -122,11 +129,18 @@ fi
 
 
 # ovpn compat. Cannot work without ipv4
-if [ -n "$OVPN_COMPAT_NET4" ] && [ -n "$PUBLIC_COMPAT_PORT" ] ; then
+if [ -n "$OVPN_COMPAT_NET4" ] && { [ -n "$PUBLIC_COMPAT_PORT_TCP" ] || [ -n "$PUBLIC_COMPAT_PORT_UDP" ]; } ; then
     echo "Ovpn compat is configured"
 
-    echo "Adding ovpn compat port to firewall"
-    nft add element inet my_firewall public_ports_tcp { "$PUBLIC_COMPAT_PORT" }
+    if [ -n "$PUBLIC_COMPAT_PORT_TCP" ] ; then
+        echo "Adding TCP ovpn compat port to firewall"
+        nft add element inet my_firewall public_ports_tcp { "$PUBLIC_COMPAT_PORT_TCP" }
+    fi
+
+    if [ -n "$PUBLIC_COMPAT_PORT_UDP" ] ; then
+        echo "Adding UDP ovpn compat port to firewall"
+        nft add element inet my_firewall public_ports_udp { "$PUBLIC_COMPAT_PORT_UDP" }
+    fi
 
     echo "Adding ovpn compat net4 to firewall"
     nft add element inet my_firewall allowed_nets4 { "$OVPN_COMPAT_NET4" }
