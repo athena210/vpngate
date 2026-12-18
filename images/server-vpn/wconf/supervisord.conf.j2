@@ -26,7 +26,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 
 
 {% if OVPN_STRONG_NET4 %}
@@ -38,7 +38,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 {% endif %}
 
 {% if OVPN_COMPAT_NET4 %}
@@ -50,7 +50,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 {% endif %}
 
 
@@ -63,7 +63,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 
 [program:swanctl]
 command=sh -c "while true; do while [ ! -S /run/charon.vici ]; do sleep 5; done; swanctl --load-all || echo SWANCTL-LOAD-ERROR; sleep 3600; done"
@@ -73,7 +73,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 {% endif %}
 
 [program:flask]
@@ -84,7 +84,7 @@ stdout_logfile_maxbytes=0
 stderr_logfile=/dev/stderr
 stderr_logfile_maxbytes=0
 autorestart=true
-startretries=0
+startretries=999999999
 
 [program:nginx]
 command=nginx -c /etc/nginx.conf -g 'daemon off;'
@@ -94,4 +94,4 @@ stdout_logfile=/dev/stdout
 stderr_logfile=/dev/stderr
 stdout_logfile_maxbytes=0
 stderr_logfile_maxbytes=0
-startretries=0
+startretries=999999999
